@@ -147,6 +147,41 @@ body {
   }
 }
 
+.status-box {
+  padding: 2rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #17252d;
+  text-align: center;
+}
+
+.status-title {
+  margin: 0;
+  font: normal 1.35rem var(--display-font);
+}
+
+.status-detail {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.button {
+  margin-top: 1.25rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--gold);
+  color: #101b22;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid #fbf2de;
+  outline-offset: 2px;
+}
+
 .site-footer {
   padding-block: 1rem;
   border-top: 1px solid var(--border);
