@@ -1,4 +1,5 @@
 import React from 'react'
+import WantedPoster from './components/WantedPoster.jsx'
 
 export default function App() {
   return (
@@ -17,10 +18,10 @@ export default function App() {
 
         <section className="board" aria-labelledby="board-title">
           <h2 id="board-title">Wanted posters</h2>
-          <div className="poster-grid" aria-hidden="true">
-            <div className="poster-placeholder" />
-            <div className="poster-placeholder" />
-            <div className="poster-placeholder" />
+          <div className="poster-grid">
+            <WantedPoster name="Monkey D. Luffy" bounty={3000000000} />
+            <div className="poster-placeholder" aria-hidden="true" />
+            <div className="poster-placeholder" aria-hidden="true" />
           </div>
         </section>
       </main>
