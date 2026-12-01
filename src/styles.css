@@ -75,13 +75,6 @@ body {
   gap: 1rem;
 }
 
-.poster-placeholder {
-  min-height: 13rem;
-  border: 1px dashed #62717a;
-  border-radius: 0.5rem;
-  background: #17252d;
-}
-
 .poster {
   display: flex;
   min-height: 13rem;

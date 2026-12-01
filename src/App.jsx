@@ -1,7 +1,32 @@
 import React from 'react'
+import { getCharactersUrl, toPoster } from './api.js'
+import EmptyState from './components/EmptyState.jsx'
+import ErrorState from './components/ErrorState.jsx'
+import LoadingState from './components/LoadingState.jsx'
 import WantedPoster from './components/WantedPoster.jsx'
+import useFetch from './hooks/useFetch.js'
 
 export default function App() {
+  const { data, loading, error, retry } = useFetch(getCharactersUrl())
+  const posters = data ? data.map(toPoster) : []
+
+  let content
+  if (loading) {
+    content = <LoadingState />
+  } else if (error) {
+    content = <ErrorState message={error.message} onRetry={retry} />
+  } else if (posters.length === 0) {
+    content = <EmptyState />
+  } else {
+    content = (
+      <div className="poster-grid">
+        {posters.map((poster) => (
+          <WantedPoster key={poster.id} name={poster.name} bounty={poster.bounty} />
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="site">
       <header className="site-header">
@@ -18,11 +43,7 @@ export default function App() {
 
         <section className="board" aria-labelledby="board-title">
           <h2 id="board-title">Wanted posters</h2>
-          <div className="poster-grid">
-            <WantedPoster name="Monkey D. Luffy" bounty={3000000000} />
-            <div className="poster-placeholder" aria-hidden="true" />
-            <div className="poster-placeholder" aria-hidden="true" />
-          </div>
+          {content}
         </section>
       </main>
 
