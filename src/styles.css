@@ -119,6 +119,34 @@ body {
   font-weight: normal;
 }
 
+.status-text {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.poster-skeleton {
+  min-height: 13rem;
+  border-radius: 0.5rem;
+  background: #1b2d35;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-skeleton {
+    animation: none;
+  }
+}
+
 .site-footer {
   padding-block: 1rem;
   border-top: 1px solid var(--border);
