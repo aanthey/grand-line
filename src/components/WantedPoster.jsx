@@ -1,19 +1,31 @@
 import React from 'react'
 
 export default function WantedPoster({ name, bounty, image }) {
+  const [failedImage, setFailedImage] = React.useState(null)
+  const hasBounty = bounty !== null
+
   return (
     <article className="poster">
-      <p className="poster-label">Wanted</p>
+      <p className="poster-label">{hasBounty ? 'Wanted' : 'On file'}</p>
       <div className="poster-photo">
-        {image ? (
-          <img src={image} alt={`Portrait of ${name}`} loading="lazy" />
+        {image && failedImage !== image ? (
+          <img
+            src={image}
+            alt={`Portrait of ${name}`}
+            loading="lazy"
+            onError={() => setFailedImage(image)}
+          />
         ) : (
-          <span>No portrait</span>
+          <div className="missing-portrait">
+            <span aria-hidden="true">⚓︎</span>
+            Portrait unavailable
+          </div>
         )}
       </div>
+      <p className="poster-status">{hasBounty ? 'Dead or alive' : 'Character record'}</p>
       <h3 className="poster-name">{name}</h3>
       <p className="poster-bounty">
-        {bounty === null ? (
+        {!hasBounty ? (
           'No known bounty'
         ) : (
           <>
@@ -23,6 +35,7 @@ export default function WantedPoster({ name, bounty, image }) {
           </>
         )}
       </p>
+      <div className="poster-issuer">Marine archive</div>
     </article>
   )
 }

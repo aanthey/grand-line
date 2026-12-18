@@ -14,12 +14,12 @@ export default function BoardControls({
           checked={bountyOnly}
           onChange={(event) => onBountyOnlyChange(event.target.checked)}
         />
-        Bounty only
+        Bounties only
       </label>
       <label>
-        Sort
+        Sort by
         <select value={sortOrder} onChange={(event) => onSortOrderChange(event.target.value)}>
-          <option value="default">Default order</option>
+          <option value="default">Registry order</option>
           <option value="highest">Highest bounty</option>
           <option value="lowest">Lowest bounty</option>
         </select>

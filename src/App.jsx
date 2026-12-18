@@ -60,7 +60,7 @@ export default function App() {
     if (allPosters.length > 0 && nameFilter) {
       hint = 'Press Enter to search all characters.'
     } else if (allPosters.length > 0) {
-      hint = 'Turn off Bounty only to see everyone.'
+      hint = 'Turn off Bounties only to see every record.'
     }
     content = <EmptyState hint={hint} />
   } else {
@@ -81,27 +81,49 @@ export default function App() {
   return (
     <div className="site">
       <header className="site-header">
-        <div className="container">
-          <span className="wordmark">Grand Line</span>
+        <div className="container header-inner">
+          <div className="marine-brand">
+            <span className="marine-emblem" aria-hidden="true">⚓︎</span>
+            <div>
+              <span className="wordmark">Marine</span>
+              <span className="brand-caption">Headquarters</span>
+            </div>
+          </div>
+          <div className="header-office">
+            <span>World Government</span>
+            <strong>Grand Line Records Office</strong>
+          </div>
         </div>
       </header>
 
       <main className="container site-main">
         <section className="hero" aria-labelledby="page-title">
-          <h1 id="page-title">Bounty Board</h1>
-          <p>Look up One Piece characters and their bounties.</p>
-          <SearchBar
-            text={text}
-            hasSearch={query !== ''}
-            onTextChange={setText}
-            onSearch={handleSearch}
-            onClear={handleClear}
-          />
+          <div className="hero-intro">
+            <p className="eyebrow">Marine Intelligence Division</p>
+            <h1 id="page-title">Wanted Registry</h1>
+            <p className="hero-description">Consult bounty records from across the Grand Line.</p>
+          </div>
+          <div className="registry-search">
+            <SearchBar
+              text={text}
+              hasSearch={query !== ''}
+              onTextChange={setText}
+              onSearch={handleSearch}
+              onClear={handleClear}
+            />
+          </div>
         </section>
 
         <section className="board" aria-labelledby="board-title">
           <div className="board-header">
-            <h2 id="board-title">{query ? `Results for “${query}”` : 'Most wanted'}</h2>
+            <div className="board-heading">
+              <h2 id="board-title">{query ? `Results for “${query}”` : 'Most wanted'}</h2>
+              {!loading && !error && (
+                <span className="record-count" role="status">
+                  {posters.length} {posters.length === 1 ? 'record' : 'records'}
+                </span>
+              )}
+            </div>
             <div className="board-tools">
               <BoardControls
                 bountyOnly={bountyOnly}
@@ -117,7 +139,10 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="container">A One Piece fan project</div>
+        <div className="container footer-inner">
+          <span>Marine Headquarters · Grand Line Records Office</span>
+          <span>A One Piece fan project</span>
+        </div>
       </footer>
     </div>
   )

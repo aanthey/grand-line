@@ -119,8 +119,8 @@ export default function SearchBar({ text, hasSearch, onTextChange, onSearch, onC
 
   return (
     <form className="search" role="search" onSubmit={handleSubmit}>
-      <label htmlFor="search-input" className="visually-hidden">
-        Character name
+      <label htmlFor="search-input" className="search-label">
+        Search the registry
       </label>
       <div className="search-field">
         <input
@@ -138,7 +138,7 @@ export default function SearchBar({ text, hasSearch, onTextChange, onSearch, onC
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           onBlur={closeList}
-          placeholder="Search by name, e.g. Zoro"
+          placeholder="Enter a name, e.g. Zoro"
           maxLength={120}
         />
         {showList && (
