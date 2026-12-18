@@ -99,13 +99,18 @@ export default function App() {
     <div className="site">
       <header className="site-header">
         <div className="container header-inner">
-          <div className="marine-brand">
+          <button
+            type="button"
+            className="marine-brand"
+            onClick={handleClear}
+            aria-label="Marine Headquarters, return to the first page"
+          >
             <span className="marine-emblem" aria-hidden="true">⚓︎</span>
-            <div>
+            <span>
               <span className="wordmark">Marine</span>
               <span className="brand-caption">Headquarters</span>
-            </div>
-          </div>
+            </span>
+          </button>
           <div className="header-office">
             <span>World Government</span>
             <strong>Grand Line Records Office</strong>

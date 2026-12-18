@@ -55,6 +55,21 @@ body {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.marine-brand:hover .wordmark {
+  color: #d4bc89;
+}
+
+.marine-brand:focus-visible {
+  outline-color: #d4bc89;
 }
 
 .marine-emblem {
