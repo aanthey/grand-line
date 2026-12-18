@@ -1,21 +1,14 @@
-import React, { useState } from 'react'
+import React from 'react'
 
-export default function SearchBar({ hasSearch, onSearch, onClear }) {
-  const [text, setText] = useState('')
-
+export default function SearchBar({ text, hasSearch, onTextChange, onSearch, onClear }) {
   function handleSubmit(event) {
     event.preventDefault()
     const name = text.trim()
     if (name === '') {
-      handleClear()
+      onClear()
     } else {
       onSearch(name)
     }
-  }
-
-  function handleClear() {
-    setText('')
-    onClear()
   }
 
   return (
@@ -27,7 +20,7 @@ export default function SearchBar({ hasSearch, onSearch, onClear }) {
         id="search-input"
         type="search"
         value={text}
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => onTextChange(event.target.value)}
         placeholder="Search by name, e.g. Zoro"
         maxLength={120}
       />
@@ -35,7 +28,7 @@ export default function SearchBar({ hasSearch, onSearch, onClear }) {
         Search
       </button>
       {(hasSearch || text !== '') && (
-        <button type="button" className="button button-secondary" onClick={handleClear}>
+        <button type="button" className="button button-secondary" onClick={onClear}>
           Clear
         </button>
       )}

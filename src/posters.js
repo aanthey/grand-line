@@ -1,5 +1,9 @@
-export function arrangePosters(posters, { bountyOnly, sortOrder }) {
+export function arrangePosters(posters, { bountyOnly, sortOrder, nameFilter }) {
   let result = posters
+  if (nameFilter) {
+    const filter = nameFilter.toLowerCase()
+    result = result.filter((poster) => poster.name.toLowerCase().includes(filter))
+  }
   if (bountyOnly) {
     result = result.filter((poster) => poster.bounty !== null)
   }
