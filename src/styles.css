@@ -77,39 +77,74 @@ body {
 
 .poster {
   display: flex;
-  min-height: 13rem;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  border: 1px solid var(--gold);
-  border-radius: 0.5rem;
-  background: #1b2d35;
+  padding: 1rem 1rem 1.25rem;
+  border-radius: 0.25rem;
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.35), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgb(120 80 30 / 0.25), transparent 50%),
+    #e8d3a4;
+  box-shadow:
+    inset 0 0 2.5rem rgb(110 70 25 / 0.45),
+    0 0.5rem 1.25rem rgb(0 0 0 / 0.35);
+  color: #3a2614;
   text-align: center;
 }
 
 .poster-label {
   margin: 0;
-  color: var(--gold);
-  font: bold 2rem var(--display-font);
-  letter-spacing: 0.15em;
+  font: 900 2.5rem/1 var(--display-font);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.poster-photo {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 0.75rem;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid #3a2614;
+  background: #cdb588;
+}
+
+.poster-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.poster-photo span {
+  color: #6b5232;
+  font-style: italic;
 }
 
 .poster-name {
   margin: 0.75rem 0 0;
-  font: normal 1.35rem var(--display-font);
+  font: bold 1.5rem/1.15 var(--display-font);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .poster-bounty {
-  margin: 0.5rem 0 0;
-  color: var(--gold);
-  font-weight: bold;
+  margin: 0.35rem 0 0;
+  font: bold 1.35rem var(--display-font);
 }
 
-.poster-bounty span {
-  color: var(--muted);
-  font-weight: normal;
+.berry {
+  margin-right: 0.2em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .status-text {
@@ -118,8 +153,8 @@ body {
 }
 
 .poster-skeleton {
-  min-height: 13rem;
-  border-radius: 0.5rem;
+  aspect-ratio: 3 / 4;
+  border-radius: 0.25rem;
   background: #1b2d35;
   animation: pulse 1.2s ease-in-out infinite alternate;
 }

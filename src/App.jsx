@@ -21,7 +21,12 @@ export default function App() {
     content = (
       <div className="poster-grid">
         {posters.map((poster) => (
-          <WantedPoster key={poster.id} name={poster.name} bounty={poster.bounty} />
+          <WantedPoster
+            key={poster.id}
+            name={poster.name}
+            bounty={poster.bounty}
+            image={poster.image}
+          />
         ))}
       </div>
     )

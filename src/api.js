@@ -16,5 +16,6 @@ export function toPoster(character) {
     id: character.id,
     name: character.name?.en ?? character.name?.romaji ?? 'Unknown pirate',
     bounty: activeBounty?.amount ?? null,
+    image: character.image_url,
   }
 }
