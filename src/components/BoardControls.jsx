@@ -17,7 +17,7 @@ export default function BoardControls({
         Bounties only
       </label>
       <label>
-        Sort by
+        Sort page by
         <select value={sortOrder} onChange={(event) => onSortOrderChange(event.target.value)}>
           <option value="default">Registry order</option>
           <option value="highest">Highest bounty</option>

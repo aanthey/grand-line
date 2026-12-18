@@ -1,11 +1,11 @@
 import React from 'react'
 
-export default function WantedPoster({ name, bounty, image }) {
+export default function WantedPoster({ name, bounty, image, onOpen }) {
   const [failedImage, setFailedImage] = React.useState(null)
   const hasBounty = bounty !== null
 
   return (
-    <article className="poster">
+    <article className={onOpen ? 'poster poster-interactive' : 'poster'}>
       <p className="poster-label">{hasBounty ? 'Wanted' : 'On file'}</p>
       <div className="poster-photo">
         {image && failedImage !== image ? (
@@ -36,6 +36,17 @@ export default function WantedPoster({ name, bounty, image }) {
         )}
       </p>
       <div className="poster-issuer">Marine archive</div>
+      {onOpen && (
+        <button
+          type="button"
+          className="poster-action"
+          aria-label={`View dossier for ${name}`}
+          aria-haspopup="dialog"
+          onClick={onOpen}
+        >
+          View dossier <span aria-hidden="true">→</span>
+        </button>
+      )}
     </article>
   )
 }

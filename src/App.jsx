@@ -1,10 +1,12 @@
-import React, { useState } from 'react'
-import { getCharactersUrl, getMissingCharacterUrl, getMostWantedUrl, toPoster } from './api.js'
+import React, { useRef, useState } from 'react'
+import { getCharactersUrl, getMissingCharacterUrl, getMostWantedUrl, PAGE_SIZE, toPoster } from './api.js'
 import BoardControls from './components/BoardControls.jsx'
+import CharacterDossier from './components/CharacterDossier.jsx'
 import EmptyState from './components/EmptyState.jsx'
 import ErrorDemoButton from './components/ErrorDemoButton.jsx'
 import ErrorState from './components/ErrorState.jsx'
 import LoadingState from './components/LoadingState.jsx'
+import Pagination from './components/Pagination.jsx'
 import SearchBar from './components/SearchBar.jsx'
 import WantedPoster from './components/WantedPoster.jsx'
 import useFetch from './hooks/useFetch.js'
@@ -16,16 +18,22 @@ export default function App() {
   const [showErrorDemo, setShowErrorDemo] = useState(false)
   const [bountyOnly, setBountyOnly] = useState(false)
   const [sortOrder, setSortOrder] = useState('default')
+  const [page, setPage] = useState(1)
+  const [selectedPoster, setSelectedPoster] = useState(null)
+  const boardRef = useRef(null)
+  const boardTitleRef = useRef(null)
   let url
   if (showErrorDemo) {
     url = getMissingCharacterUrl()
   } else if (query) {
-    url = getCharactersUrl(query)
+    url = getCharactersUrl(query, PAGE_SIZE, page)
   } else {
-    url = getMostWantedUrl()
+    url = getMostWantedUrl(page)
   }
-  const { data, loading, error, retry } = useFetch(url)
-  const allPosters = data ? data.map(toPoster) : []
+  const { data, totalCount, loading, error, retry } = useFetch(url)
+  const allPosters = Array.isArray(data) ? data.map(toPoster) : []
+  const totalPages = totalCount === null ? null : Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
+  const hasNext = !error && (totalPages === null ? allPosters.length === PAGE_SIZE : page < totalPages)
   // Until the typed text is submitted, use it to filter the posters already loaded.
   const typed = text.trim()
   const nameFilter = typed.toLowerCase() === query.toLowerCase() ? '' : typed
@@ -34,12 +42,20 @@ export default function App() {
   function handleSearch(name) {
     setShowErrorDemo(false)
     setQuery(name)
+    setPage(1)
   }
 
   function handleClear() {
     setText('')
     setShowErrorDemo(false)
     setQuery('')
+    setPage(1)
+  }
+
+  function handlePageChange(nextPage) {
+    setPage(nextPage)
+    boardRef.current?.scrollIntoView({ block: 'start' })
+    boardTitleRef.current?.focus({ preventScroll: true })
   }
 
   function handleRetry() {
@@ -52,7 +68,7 @@ export default function App() {
 
   let content
   if (loading) {
-    content = <LoadingState />
+    content = <LoadingState count={PAGE_SIZE} />
   } else if (error) {
     content = <ErrorState message={error.message} onRetry={handleRetry} />
   } else if (posters.length === 0) {
@@ -72,6 +88,7 @@ export default function App() {
             name={poster.name}
             bounty={poster.bounty}
             image={poster.image}
+            onOpen={() => setSelectedPoster(poster)}
           />
         ))}
       </div>
@@ -114,13 +131,17 @@ export default function App() {
           </div>
         </section>
 
-        <section className="board" aria-labelledby="board-title">
+        <section ref={boardRef} className="board" aria-labelledby="board-title">
           <div className="board-header">
             <div className="board-heading">
-              <h2 id="board-title">{query ? `Results for “${query}”` : 'Most wanted'}</h2>
+              <h2 id="board-title" ref={boardTitleRef} tabIndex={-1}>
+                {query ? `Results for “${query}”` : 'Most wanted'}
+              </h2>
               {!loading && !error && (
                 <span className="record-count" role="status">
-                  {posters.length} {posters.length === 1 ? 'record' : 'records'}
+                  {posters.length}
+                  {totalCount !== null && totalCount !== posters.length && ` of ${totalCount}`}
+                  {' '}{(totalCount ?? posters.length) === 1 ? 'record' : 'records'}
                 </span>
               )}
             </div>
@@ -134,7 +155,27 @@ export default function App() {
               <ErrorDemoButton active={showErrorDemo} onClick={() => setShowErrorDemo(true)} />
             </div>
           </div>
+          {!showErrorDemo && (
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              hasNext={hasNext}
+              loading={loading}
+              onPageChange={handlePageChange}
+              label="Record pages"
+            />
+          )}
           {content}
+          {!loading && !error && posters.length > 0 && (page > 1 || hasNext) && (
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              hasNext={hasNext}
+              loading={loading}
+              onPageChange={handlePageChange}
+              label="Record pages at end"
+            />
+          )}
         </section>
       </main>
 
@@ -144,6 +185,12 @@ export default function App() {
           <span>A One Piece fan project</span>
         </div>
       </footer>
+      {selectedPoster && (
+        <CharacterDossier
+          poster={selectedPoster}
+          onClose={() => setSelectedPoster(null)}
+        />
+      )}
     </div>
   )
 }
