@@ -2,11 +2,19 @@ import { useEffect, useState } from 'react'
 
 export default function useFetch(url) {
   const [data, setData] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(Boolean(url))
   const [error, setError] = useState(null)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
+    // No URL means there is nothing to request yet, so stay idle.
+    if (!url) {
+      setData(null)
+      setError(null)
+      setLoading(false)
+      return
+    }
+
     const controller = new AbortController()
 
     async function load() {

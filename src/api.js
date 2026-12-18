@@ -12,8 +12,8 @@ export function getMostWantedUrl() {
   return `${BASE_URL}/bounties?${params}`
 }
 
-export function getCharactersUrl(query) {
-  const params = new URLSearchParams({ q: query, limit: '20' })
+export function getCharactersUrl(query, limit = 20) {
+  const params = new URLSearchParams({ q: query, limit: String(limit) })
   return `${BASE_URL}/characters?${params}`
 }
 

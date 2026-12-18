@@ -67,9 +67,14 @@ body {
   margin-top: 1.5rem;
 }
 
-.search input {
+.search-field {
+  position: relative;
   flex: 1 1 14rem;
   min-width: 0;
+}
+
+.search input {
+  width: 100%;
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: 0.375rem;
@@ -81,6 +86,62 @@ body {
 .search input:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 1px;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: #101b22;
+  box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.4);
+}
+
+.suggestions ul {
+  max-height: 18rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.suggestion {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+
+.suggestion.active {
+  background: #1b2d35;
+  color: var(--gold);
+}
+
+.suggestion-bounty {
+  color: var(--muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.suggestions-status {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  color: var(--muted);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 .board {
