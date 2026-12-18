@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { getCharactersUrl, getMissingCharacterUrl, toPoster } from './api.js'
+import { getCharactersUrl, getMissingCharacterUrl, getMostWantedUrl, toPoster } from './api.js'
 import BoardControls from './components/BoardControls.jsx'
 import EmptyState from './components/EmptyState.jsx'
 import ErrorDemoButton from './components/ErrorDemoButton.jsx'
@@ -15,7 +15,14 @@ export default function App() {
   const [showErrorDemo, setShowErrorDemo] = useState(false)
   const [bountyOnly, setBountyOnly] = useState(false)
   const [sortOrder, setSortOrder] = useState('default')
-  const url = showErrorDemo ? getMissingCharacterUrl() : getCharactersUrl(query)
+  let url
+  if (showErrorDemo) {
+    url = getMissingCharacterUrl()
+  } else if (query) {
+    url = getCharactersUrl(query)
+  } else {
+    url = getMostWantedUrl()
+  }
   const { data, loading, error, retry } = useFetch(url)
   const allPosters = data ? data.map(toPoster) : []
   const posters = arrangePosters(allPosters, { bountyOnly, sortOrder })
@@ -78,7 +85,7 @@ export default function App() {
 
         <section className="board" aria-labelledby="board-title">
           <div className="board-header">
-            <h2 id="board-title">{query ? `Results for “${query}”` : 'Wanted posters'}</h2>
+            <h2 id="board-title">{query ? `Results for “${query}”` : 'Most wanted'}</h2>
             <div className="board-tools">
               <BoardControls
                 bountyOnly={bountyOnly}

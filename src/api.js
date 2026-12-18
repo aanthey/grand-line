@@ -1,15 +1,19 @@
 const BASE_URL = 'https://www.onepieceapi.com/api'
-const STRAW_HAT_PIRATES_ID = '9dc22cad-1def-4d49-a9e7-2bbc5548a157'
+const MOST_WANTED_COUNT = '32'
 // A valid id format that no character has, so the API answers 404 Not Found.
 const MISSING_CHARACTER_ID = '00000000-0000-4000-8000-000000000000'
 
-export function getCharactersUrl(query = '') {
-  const params = new URLSearchParams({ limit: '20' })
-  if (query) {
-    params.set('q', query)
-  } else {
-    params.set('affiliation', STRAW_HAT_PIRATES_ID)
-  }
+export function getMostWantedUrl() {
+  const params = new URLSearchParams({
+    isActive: 'true',
+    sort: 'high',
+    limit: MOST_WANTED_COUNT,
+  })
+  return `${BASE_URL}/bounties?${params}`
+}
+
+export function getCharactersUrl(query) {
+  const params = new URLSearchParams({ q: query, limit: '20' })
   return `${BASE_URL}/characters?${params}`
 }
 
@@ -17,13 +21,29 @@ export function getMissingCharacterUrl() {
   return `${BASE_URL}/characters/${MISSING_CHARACTER_ID}`
 }
 
-export function toPoster(character) {
-  const activeBounty = character.bounties?.find((bounty) => bounty.is_active)
+function getName(name) {
+  return name?.en ?? name?.romaji ?? 'Unknown pirate'
+}
+
+// Accepts an item from either list endpoint:
+// /bounties items are a bounty with the character nested inside `characters`,
+// /characters items are the character with a list of `bounties`.
+export function toPoster(item) {
+  if (item.characters) {
+    return {
+      id: item.id,
+      name: getName(item.characters.name),
+      bounty: item.amount,
+      image: item.characters.image_url,
+    }
+  }
+
+  const activeBounty = item.bounties?.find((bounty) => bounty.is_active)
 
   return {
-    id: character.id,
-    name: character.name?.en ?? character.name?.romaji ?? 'Unknown pirate',
+    id: item.id,
+    name: getName(item.name),
     bounty: activeBounty?.amount ?? null,
-    image: character.image_url,
+    image: item.image_url,
   }
 }
