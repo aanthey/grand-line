@@ -1,13 +1,15 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { getCharactersUrl, toPoster } from './api.js'
 import EmptyState from './components/EmptyState.jsx'
 import ErrorState from './components/ErrorState.jsx'
 import LoadingState from './components/LoadingState.jsx'
+import SearchBar from './components/SearchBar.jsx'
 import WantedPoster from './components/WantedPoster.jsx'
 import useFetch from './hooks/useFetch.js'
 
 export default function App() {
-  const { data, loading, error, retry } = useFetch(getCharactersUrl())
+  const [query, setQuery] = useState('')
+  const { data, loading, error, retry } = useFetch(getCharactersUrl(query))
   const posters = data ? data.map(toPoster) : []
 
   let content
@@ -44,10 +46,11 @@ export default function App() {
         <section className="hero" aria-labelledby="page-title">
           <h1 id="page-title">Bounty Board</h1>
           <p>Look up One Piece characters and their bounties.</p>
+          <SearchBar hasSearch={query !== ''} onSearch={setQuery} onClear={() => setQuery('')} />
         </section>
 
         <section className="board" aria-labelledby="board-title">
-          <h2 id="board-title">Wanted posters</h2>
+          <h2 id="board-title">{query ? `Results for “${query}”` : 'Wanted posters'}</h2>
           {content}
         </section>
       </main>

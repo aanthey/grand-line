@@ -60,6 +60,29 @@ body {
   color: var(--muted);
 }
 
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.search input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: #101b22;
+  color: inherit;
+  font: inherit;
+}
+
+.search input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
 .board {
   margin-top: 2rem;
 }
@@ -193,8 +216,11 @@ body {
   color: var(--muted);
 }
 
-.button {
+.status-box .button {
   margin-top: 1.25rem;
+}
+
+.button {
   padding: 0.6rem 1.5rem;
   border: 0;
   border-radius: 0.375rem;
@@ -208,6 +234,12 @@ body {
 .button:focus-visible {
   outline: 2px solid #fbf2de;
   outline-offset: 2px;
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
 }
 
 .site-footer {
