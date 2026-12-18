@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { getCharactersUrl, getMissingCharacterUrl, toPoster } from './api.js'
+import BoardControls from './components/BoardControls.jsx'
 import EmptyState from './components/EmptyState.jsx'
 import ErrorDemoButton from './components/ErrorDemoButton.jsx'
 import ErrorState from './components/ErrorState.jsx'
@@ -7,13 +8,17 @@ import LoadingState from './components/LoadingState.jsx'
 import SearchBar from './components/SearchBar.jsx'
 import WantedPoster from './components/WantedPoster.jsx'
 import useFetch from './hooks/useFetch.js'
+import { arrangePosters } from './posters.js'
 
 export default function App() {
   const [query, setQuery] = useState('')
   const [showErrorDemo, setShowErrorDemo] = useState(false)
+  const [bountyOnly, setBountyOnly] = useState(false)
+  const [sortOrder, setSortOrder] = useState('default')
   const url = showErrorDemo ? getMissingCharacterUrl() : getCharactersUrl(query)
   const { data, loading, error, retry } = useFetch(url)
-  const posters = data ? data.map(toPoster) : []
+  const allPosters = data ? data.map(toPoster) : []
+  const posters = arrangePosters(allPosters, { bountyOnly, sortOrder })
 
   function handleSearch(name) {
     setShowErrorDemo(false)
@@ -39,7 +44,8 @@ export default function App() {
   } else if (error) {
     content = <ErrorState message={error.message} onRetry={handleRetry} />
   } else if (posters.length === 0) {
-    content = <EmptyState />
+    const hint = allPosters.length > 0 ? 'Turn off Bounty only to see everyone.' : undefined
+    content = <EmptyState hint={hint} />
   } else {
     content = (
       <div className="poster-grid">
@@ -74,6 +80,12 @@ export default function App() {
           <div className="board-header">
             <h2 id="board-title">{query ? `Results for “${query}”` : 'Wanted posters'}</h2>
             <div className="board-tools">
+              <BoardControls
+                bountyOnly={bountyOnly}
+                sortOrder={sortOrder}
+                onBountyOnlyChange={setBountyOnly}
+                onSortOrderChange={setSortOrder}
+              />
               <ErrorDemoButton active={showErrorDemo} onClick={() => setShowErrorDemo(true)} />
             </div>
           </div>

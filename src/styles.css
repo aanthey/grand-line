@@ -108,6 +108,41 @@ body {
   gap: 0.75rem;
 }
 
+.board-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  color: var(--muted);
+}
+
+.board-controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.board-controls input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.board-controls select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: #101b22;
+  color: #fbf2de;
+  font: inherit;
+}
+
+.board-controls select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
 .poster-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
